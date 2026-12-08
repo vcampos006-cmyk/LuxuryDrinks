@@ -1,0 +1,283 @@
+/* ==================================================== */
+/*                     HOJA DE ESTILOS                  */
+/* ==================================================== */
+
+/* ==============Nombre: Vanessa Campos================== */
+
+/*Reset del estilo y html*/
+
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+/*Colores del estilo para el desarrollo*/
+
+:root{
+--verde:#92A88F; 
+--lila:#B8A5CE;
+--rosa:#DC9F9C;
+--crema:#FAF5EE; 
+--durazno:#F2BC9E;
+
+}
+
+body {
+  min-width: 320px;
+  background: #440808;
+  color: var(--verde);
+  font-family: "Montserrat", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* Los enlaces heredan el color y no muestran subrayado por defecto. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+button {
+  font: inherit;
+}
+
+/* --------Encabezado--------*/
+.site-header {
+  width: 100%;
+  min-height: 84px;
+  padding: 0 var(--lila);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 20;
+  background: #410f0f;
+}
+
+
+/* Logo tipográfico editable desde el HTML. */
+.site-logo {
+  font-size: 30px;
+  font-weight: 1000;
+  letter-spacing: 3px;
+}
+
+
+.site-logo span {
+  font-weight: 600;
+}
+
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 48px);
+}
+
+
+.main-nav__link {
+  color:var(--rojo);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 250ms ease;
+}
+
+
+.main-nav__link:hover,
+.main-nav__link:focus-visible {
+  color: #833030;
+}
+
+
+/* Botón hamburguesa: se muestra solo en móvil. */
+.menu-toggle {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #3a3a3a;
+  border-radius: 50%;
+  background: transparent;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+
+.menu-toggle__line {
+  width: 16px;
+  height: 1px;
+  background: #ffffff;
+  transition: transform 200ms ease;
+}
+
+
+.menu-toggle.is-open .menu-toggle__line:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+
+
+.menu-toggle.is-open .menu-toggle__line:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+
+.mobile-nav {
+  position: absolute;
+  top: 84px;
+  right: var(--page-gutter);
+  z-index: 30;
+  min-width: 180px;
+  padding: 18px;
+  background: #1a1a1a;
+  border: 1px solid #353535;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+
+.mobile-nav[hidden] {
+  display: none;
+}
+
+
+.mobile-nav a {
+  color: #ffffff;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+
+
+
+/*Seccion del carrusel para las imagenes*/
+
+.carousel-section {
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.carousel-section h2{
+    font-family: "Quicksand",
+    font-size 50px
+
+}
+
+
+.carousel {
+  position: relative;
+  max-width: 1800px;
+  margin: 1.5rem auto 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 9px 30px #6d0707;
+  background-color: #1e1f1d0a;
+}
+
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+
+.carousel-slide {
+  min-width: 100%;
+  position: relative;
+}
+
+
+.carousel-slide img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+
+.carousel-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.8rem;
+  background: #1e1f1d;
+  color: #ffffff;
+  font-weight: 1000;
+  text-align: center;
+  line-height: 1.7;
+
+
+}
+
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(224, 219, 219, 0.8);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #333;
+  transition: background 0.3s ease;
+}
+
+
+.carousel-btn:hover {
+  background: #ffffff;
+  color: #1e1f1d;
+}
+
+
+.carousel-btn.prev {
+  left: 12px;
+}
+
+
+.carousel-btn.next {
+  right: 12px;
+}
+
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 0.8rem;
+}
+
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ccc;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  transition: background 0.3s ease;
+}
+
+
+.carousel-dot.active {
+  background:rgba(23, 22, 22, 0.2);
+}
+

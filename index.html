@@ -1,0 +1,114 @@
+<!--==========================================================-->
+<!--===================VANESSA CAMPOS RIVAS=======================-->
+<!--=====================ENTREGABLE 4==========================-->
+<!--============================================================-->
+<!DOCTYPE html>
+<html lang="es">
+<head> 
+    <!--Meta datos-->
+  <meta charset="UTF-8">
+  <meta name="description" content="Este desarrollo web contiene los productos de Luxury drinks que son bebidas alcoholicas">
+  <meta name="author" content="Vanessa Campos">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--Titulo de la página como aparece en el navegador-->
+<title> Drinks| Luxury Drinks</title> 
+
+<!--Enlaces para las apis y tipografias-->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Redaction+10:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<!--Enlace a la hoja de estilo /CSS-->
+<link rel="stylesheet" href="style.css">
+</head>
+
+
+<!--=========================INICIO DEL BODY============================-->
+<body>
+ <!-- Encabezado / navegación principal -->
+  <header class="site-header" id="inicio-LuxuryDrinks">
+    <a class="site-logo" href="#LuxuryDrinks" aria-label="Ir al inicio">Luxury<span>Drinks</span></a>
+
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a class="main-nav__link" href="#LuxuryDrinks">Inicio</a>
+      <a class="main-nav__link" href="#Drinks">Drinks</a>
+      <a class="main-nav__link" href="#contacto">Contacto</a>
+    </nav>
+
+
+    <!-- Botón del menú para pantallas pequeñas -->
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+    </button>
+  </header>
+
+
+  <!-- Menú desplegable móvil. En escritorio se utiliza la navegación superior. -->
+  <nav class="mobile-nav" id="menu-principal" aria-label="Menú móvil" hidden>
+    <a href="#LuxuryDrinks">Inicio</a>
+    <a href="#Drinks">Drinks</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <!--SECCIÓN PRINCIPAL-->
+  
+  <!--hero va ser un carrusel de imagenes-->
+
+   <main id="inicio-hero"> 
+
+  <!--Inicio de la sección del carrusel-->
+
+ <section id="menú" class="carousel-section container">
+      <h2>Drinks</h2>
+
+
+
+
+      <div class="carousel" id="carousel">
+        <div class="carousel-track" id="carouselTrack">
+
+            <!--imagen 1 carrusel-->
+
+          <div class="carousel-slide">
+            <img src="img/drinks.jpg" alt="Drinks coquetos">
+            <p class="carousel-caption">             MADE IN MEXICO            </p>
+          </div>
+
+
+            <!--imagen 2 carrusel-->
+
+          <div class="carousel-slide">
+            <img src="img/drinkkks.jpg" alt="Drinks coquetos">
+            <p class="carousel-caption">            MADE IN MEXICO           </p>
+          </div>
+
+          
+            <!--imagen 3 carrusel-->
+
+          <div class="carousel-slide">
+            <img src="img/drinkss.jpg" alt="Drinks coquetos">
+            <p class="carousel-caption">            MADE IN MEXICO           </p>
+          </div>
+
+
+
+    
+
+
+        <button class="carousel-btn prev" id="carouselPrev" aria-label="Anterior">&#10094;</button>
+        <button class="carousel-btn next" id="carouselNext" aria-label="Siguiente">&#10095;</button>
+
+
+        <div class="carousel-dots" id="carouselDots"></div>
+     
+    </section>
+
+
+
+
+
+
+<script src="js/script.js"> </script>
+</body>
+
+</html>
