@@ -4,14 +4,14 @@
 <!--============================================================-->
 <!DOCTYPE html>
 <html lang="es">
-<head> 
+<head>
     <!--Meta datos-->
   <meta charset="UTF-8">
-  <meta name="description" content="Este desarrollo web contiene los productos de Luxury drinks que son bebidas alcoholicas">
+  <meta name="description" content="Luxury Drinks: bar de cócteles y bebidas alcohólicas premium con carrito de compras">
   <meta name="author" content="Vanessa Campos">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!--Titulo de la página como aparece en el navegador-->
-<title> Drinks| Luxury Drinks</title> 
+<title>Drinks | Luxury Drinks</title>
 
 <!--Enlaces para las apis y tipografias-->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -24,37 +24,41 @@
 
 <!--=========================INICIO DEL BODY============================-->
 <body>
+ <!-- Barra de anuncios -->
+  <div class="announcement-bar">
+    <span><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> Envío gratis desde $1,500</span>
+    <span class="announcement-bar__sep" aria-hidden="true">•</span>
+    <span><i class="fa-solid fa-flag" aria-hidden="true"></i> Made in México</span>
+    <span class="announcement-bar__sep" aria-hidden="true">•</span>
+    <span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Compra segura</span>
+  </div>
+
  <!-- Encabezado / navegación principal -->
   <header class="site-header" id="inicio-LuxuryDrinks">
-    <a class="site-logo" href="#LuxuryDrinks" aria-label="Ir al inicio">Luxury<span>Drinks</span></a>
+    <a class="site-logo" href="#inicio-LuxuryDrinks" aria-label="Ir al inicio">Luxury<span>Drinks</span></a>
 
 
     <nav class="main-nav" aria-label="Navegación principal">
-      <a class="main-nav__link" href="#LuxuryDrinks">Inicio</a>
-      <a class="main-nav__link" href="#Drinks">Drinks</a>
+      <a class="main-nav__link" href="#inicio-LuxuryDrinks">Inicio</a>
+      <a class="main-nav__link" href="#menu">Drinks</a>
       <a class="main-nav__link" href="#contacto">Contacto</a>
     </nav>
-    
 
-    <!-- Boton para carro de compras -->
 
-     <div class="carro-box">
-      <a class="cart-trigger" aria-label="carro-fav">
+    <!-- Botón para carro de compras y favoritos -->
+    <div class="carro-box">
+      <div class="cart-trigger">
+        <button class="cart-link" id="cartToggle" type="button" aria-label="Abrir carrito de compras" aria-controls="cartDrawer">
           <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
           <span class="cart-trigger__count" id="cart-count">0</span>
-
-
-
-    <!-- boton para los favoritos -->
-    <button class="favoritos" id="favoritos" type="button" aria-label="lista de favoritos">
-          <i class="fa-solid fa-heart" aria-hidden="true"></i>
         </button>
-       </a>
-</div>
 
-
-
-
+        <button class="favoritos" id="favoritos" type="button" aria-label="Abrir lista de favoritos" aria-controls="favDrawer">
+          <i class="fa-solid fa-heart" aria-hidden="true"></i>
+          <span class="fav-count" id="fav-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
 
 
     <!-- Botón del menú para pantallas pequeñas -->
@@ -67,101 +71,191 @@
 
   <!-- Menú desplegable móvil. En escritorio se utiliza la navegación superior. -->
   <nav class="mobile-nav" id="menu-principal" aria-label="Menú móvil" hidden>
-    <a href="#LuxuryDrinks">Inicio</a>
-    <a href="#Drinks">Drinks</a>
+    <a href="#inicio-LuxuryDrinks">Inicio</a>
+    <a href="#menu">Drinks</a>
     <a href="#contacto">Contacto</a>
   </nav>
 
   <!--SECCIÓN PRINCIPAL-->
-  
-  <!--hero va ser un carrusel de imagenes-->
 
-   <main id="inicio-hero"> 
+   <main id="inicio-hero">
 
-  <!--Inicio de la sección del carrusel-->
+  <!--==========CARRUSEL DE IMÁGENES DEL HERO=========-->
+  <!-- Para cambiar las fotos solo reemplaza los archivos de la carpeta img/ con el mismo nombre -->
 
- <section id="menú" class="carousel-section container">
-      <h2>Drinks</h2>
-
-
-
+    <section id="drinks" class="carousel-section container">
+      <div class="carousel-heading">
+        <span class="section-eyebrow">Bienvenidos</span>
+        <h2>Drinks</h2>
+      </div>
 
       <div class="carousel" id="carousel">
         <div class="carousel-track" id="carouselTrack">
 
             <!--imagen 1 carrusel-->
-
           <div class="carousel-slide">
             <img src="img/drinks.jpg" alt="Drinks coquetos">
-            <p class="carousel-caption">             MADE IN MEXICO            </p>
+            <p class="carousel-caption">MADE IN MEXICO</p>
           </div>
-
 
             <!--imagen 2 carrusel-->
-
           <div class="carousel-slide">
-            <img src="img/drinkkks.jpg" alt="Drinks coquetos">
-            <p class="carousel-caption">            MADE IN MEXICO           </p>
+            <img src="img/drinkkks.jpg" alt="Cócteles de la casa">
+            <p class="carousel-caption">MIXOLOGÍA DE AUTOR</p>
           </div>
 
-          
             <!--imagen 3 carrusel-->
-
           <div class="carousel-slide">
-            <img src="img/drinkss.jpg" alt="Drinks coquetos">
-            <p class="carousel-caption">            MADE IN MEXICO           </p>
+            <img src="img/drinkss.jpg" alt="Barra de Luxury Drinks">
+            <p class="carousel-caption">BRINDA CON ESTILO</p>
           </div>
 
+        </div> <!-- cierre de carousel-track -->
 
-
-    
-
-
-        <button class="carousel-btn prev" id="carouselPrev" aria-label="Anterior">&#10094;</button>
-        <button class="carousel-btn next" id="carouselNext" aria-label="Siguiente">&#10095;</button>
-
+        <button class="carousel-btn prev" id="carouselPrev" type="button" aria-label="Anterior">&#10094;</button>
+        <button class="carousel-btn next" id="carouselNext" type="button" aria-label="Siguiente">&#10095;</button>
 
         <div class="carousel-dots" id="carouselDots"></div>
-     
+      </div> <!-- cierre de carousel -->
     </section>
 
-    <!--==========SECCIÓN DE LOS PRODUCTOS=========--> 
-<section id="menu" class="menuLuxuryDrinks">
-<div class="container">
-      </div class="section-menuLuxuryDrinks">
 
-      <h2>MENÚ</h2>
-      <p>Una selección de cócteles clásicos y sofisticados, preparados para disfrutar de sabores únicos.</p>
+    <!--==========SECCIÓN DE LOS PRODUCTOS=========-->
+    <section id="menu" class="menuLuxuryDrinks">
+      <div class="container">
+        <div class="section-menuLuxuryDrinks">
+          <span class="section-eyebrow">Carta Luxury Drinks</span>
+          <h2>MENÚ</h2>
+          <p>Una selección de cócteles clásicos y sofisticados, preparados para disfrutar de sabores únicos.</p>
+        </div>
 
-</div>
+        <!--==========BARRA DE CATEGORÍAS=========-->
+        <!-- El data-category debe coincidir con "category" de cada producto en js/script.js -->
+        <div class="category-bar" role="tablist" aria-label="Categorías de productos">
+          <button class="category-pill is-active" type="button" data-category="todos" role="tab" aria-selected="true">
+            <i class="fa-solid fa-martini-glass-citrus" aria-hidden="true"></i> Todos
+          </button>
+          <button class="category-pill" type="button" data-category="barselection" role="tab" aria-selected="false">
+            <i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i> Bar Selection
+          </button>
+          <button class="category-pill" type="button" data-category="cocktailbar" role="tab" aria-selected="false">
+            <i class="fa-solid fa-wine-glass" aria-hidden="true"></i> Cocktail Bar
+          </button>
+          <button class="category-pill" type="button" data-category="mixologia" role="tab" aria-selected="false">
+            <i class="fa-solid fa-martini-glass" aria-hidden="true"></i> Mixología
+          </button>
+        </div>
 
+        <!--==========BÚSQUEDA Y ORDEN=========-->
+        <div class="products-toolbar">
+          <label class="search-box">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" id="productSearch" placeholder="Buscar drink..." aria-label="Buscar producto">
+          </label>
+          <p class="products-count" id="productsCount" aria-live="polite"></p>
+          <select id="productSort" class="sort-select" aria-label="Ordenar productos">
+            <option value="destacados">Destacados</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="nombre">Nombre A–Z</option>
+          </select>
+        </div>
 
-
-
-    <!--==========CONTAINER DE LAS BEBIDAS=========--> 
-
-    <div class="category-bar" role="tablist" aria-label="Categorías de productos">
-        <button class="category-pill is-active" type="button" data-category="todos" role="tab" aria-selected="true">
-         <i class="fa-solid fa-martini-glass-citrus"></i>Todos
-        </button>
-        <button class="category-pill" type="button" data-category="hamburguesas" role="tab" aria-selected="false">
-          <i class="fa-solid fa-champagne-glasses"></i> Bar Selection
-        </button>
-        <button class="category-pill" type="button" data-category="perros" role="tab" aria-selected="false">
-        <i class="fa-solid fa-wine-glass"></i> Cocktail Bar
-        </button>
-        <button class="category-pill" type="button" data-category="extras" role="tab" aria-selected="false">
-        <i class="fa-solid fa-martini-glass"></i> Mixologia 
-        </button>
+        <!--==========PRODUCTOS (se generan desde js/script.js)=========-->
+        <div class="products-grid" id="productsGrid"></div>
+        <p class="products-empty" id="productsEmpty" hidden>
+          <i class="fa-regular fa-face-frown" aria-hidden="true"></i> No encontramos drinks con esa búsqueda.
+        </p>
       </div>
-</section>
+    </section>
 
-    <!--==========PROMOCIONES=========--> 
+    <!--==========BENEFICIOS=========-->
+    <section class="benefits container" aria-label="Beneficios de comprar en Luxury Drinks">
+      <div class="benefit"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><div><strong>Envío gratis</strong><span>En compras desde $1,500</span></div></div>
+      <div class="benefit"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><strong>Compra segura</strong><span>Pagos protegidos</span></div></div>
+      <div class="benefit"><i class="fa-solid fa-award" aria-hidden="true"></i><div><strong>Calidad premium</strong><span>Ingredientes seleccionados</span></div></div>
+      <div class="benefit"><i class="fa-solid fa-user-tie" aria-hidden="true"></i><div><strong>Bartenders expertos</strong><span>Te asesoramos en tu pedido</span></div></div>
+    </section>
 
+    <!--==========PROMOCIONES (pendiente)=========-->
 
-    <!--==========FOTOS DE COMO INICIAMOS Y COMO VAMOS=========--> 
+    <!--==========FOTOS DE COMO INICIAMOS Y COMO VAMOS (pendiente)=========-->
 
    </main>
+
+  <!--==========CARRITO DE COMPRAS (panel lateral)=========-->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="drawer" id="cartDrawer" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="drawer__header">
+      <h3><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Tu carrito</h3>
+      <button class="drawer__close" type="button" data-close aria-label="Cerrar carrito"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="shipping-progress" id="shippingProgress">
+      <p id="shippingText"></p>
+      <div class="shipping-progress__bar"><span id="shippingBar"></span></div>
+    </div>
+    <ul class="drawer__list" id="cartItems"></ul>
+    <div class="drawer__empty" id="cartEmpty">
+      <i class="fa-solid fa-martini-glass-empty" aria-hidden="true"></i>
+      <p>Tu carrito está vacío</p>
+      <button class="btn btn--main" type="button" data-close>Ver drinks</button>
+    </div>
+    <div class="drawer__footer" id="cartFooter">
+      <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+      <div class="summary-row"><span>Envío</span><span id="cartShipping">$0.00</span></div>
+      <div class="summary-row summary-row--total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <button class="btn btn--main btn--block" type="button" id="checkoutBtn"><i class="fa-solid fa-lock" aria-hidden="true"></i> Finalizar compra</button>
+      <button class="btn btn--ghost btn--block" type="button" id="clearCartBtn">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <!--==========FAVORITOS (panel lateral)=========-->
+  <aside class="drawer" id="favDrawer" aria-label="Lista de favoritos" aria-hidden="true">
+    <div class="drawer__header">
+      <h3><i class="fa-solid fa-heart" aria-hidden="true"></i> Favoritos</h3>
+      <button class="drawer__close" type="button" data-close aria-label="Cerrar favoritos"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="drawer__list" id="favItems"></ul>
+    <div class="drawer__empty" id="favEmpty">
+      <i class="fa-regular fa-heart" aria-hidden="true"></i>
+      <p>Aún no tienes favoritos</p>
+    </div>
+  </aside>
+
+  <!--==========VISTA RÁPIDA DEL PRODUCTO=========-->
+  <div class="modal" id="quickView" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
+    <div class="modal__box">
+      <button class="modal__close" type="button" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal__img"><img id="qvImg" src="" alt=""></div>
+      <div class="modal__info">
+        <span class="product-card__cat" id="qvCat"></span>
+        <h3 id="qvTitle"></h3>
+        <p id="qvDesc"></p>
+        <ul class="qv-specs" id="qvSpecs"></ul>
+        <div class="product-card__price" id="qvPrice"></div>
+        <button class="btn btn--main" type="button" id="qvAdd"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Agregar al carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <!--==========VERIFICACIÓN DE EDAD=========-->
+  <div class="modal age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle" hidden>
+    <div class="modal__box age-gate__box">
+      <span class="site-logo age-gate__logo">Luxury<span>Drinks</span></span>
+      <h3 id="ageTitle">¿Eres mayor de 18 años?</h3>
+      <p>Este sitio vende bebidas alcohólicas. Debes tener la edad legal para continuar.</p>
+      <div class="age-gate__actions">
+        <button class="btn btn--main" type="button" id="ageYes">Sí, soy mayor de edad</button>
+        <button class="btn btn--ghost" type="button" id="ageNo">No</button>
+      </div>
+      <small>El abuso en el consumo de alcohol es nocivo para la salud.</small>
+    </div>
+  </div>
+
+  <!--==========NOTIFICACIONES=========-->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
 
    <!--==========SECCIÓN DEL FOOTER=========-->
 
@@ -170,18 +264,16 @@
      <div class="container footer-grid">
     <!-- Logo -->
     <div class="footer-logo">
-      <img src="img/logoDrinks.png" alt="Logo LuxuryDrinks" width="50" height="50"/>
+      <img src="img/logoDrinks.png" alt="Logo LuxuryDrinks" width="180"/>
     </div>
-
-
 
      <!-- Enlaces -->
     <div class="footer-links">
       <div class="footer-col">
         <h4>D R I N K S</h4>
         <ul>
-          <li><a href="Menú">Menú</a></li> <!--Pendiente enlazarlo-->
-          <li><a href="https://maps.app.goo.gl/LibHTuKyi1vAXhQr8">Sucursal Satelite</a></li>
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="https://maps.app.goo.gl/LibHTuKyi1vAXhQr8" target="_blank" rel="noopener noreferrer">Sucursal Satélite</a></li>
         </ul>
       </div>
     </div>
@@ -191,28 +283,22 @@
   <!-- Redes sociales -->
   <div class="footer-social">
     <div class="container social-icons">
-      <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-      <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a href="https://www.youtube.com/" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-      <a href="https://www.linkedin.com/in/yuritsa-paez-a85920121/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-      <a href="https://x.com/?lang=es" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-     
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <a href="https://www.linkedin.com/in/yuritsa-paez-a85920121/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="https://x.com/?lang=es" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
     </div>
   </div>
 
   <!--COPYRIGHT-->
-
   <div class="footer-bottom">
-      <div class="container">&copy; <span id="anio"></span>LUXURYDRINKS</div>
+      <div class="container">&copy; <span id="anio"></span> LUXURYDRINKS</div>
     </div>
-    
+
    </footer>
 
-
-    
-
-<script src="https://kit.fontawesome.com/a2b5e6b6a7.js" crossorigin="anonymous"></script>
-<script src="js/script.js"> </script>
+<script src="js/script.js"></script>
 </body>
 
 </html>
